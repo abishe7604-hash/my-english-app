@@ -3,27 +3,131 @@ Create English Learning App
 <html lang="ta">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Learning App</title>
 <style>
-body{font-family:Arial;background:#eaf2ff;text-align:center;padding:20px}
-main{background:white;padding:20px;border-radius:15px;max-width:450px;margin:auto}
-button{background:#1769d2;color:white;padding:12px;border:0;border-radius:8px;margin:5px}
+body {
+  font-family: Arial;
+  background: #eaf2ff;
+  text-align: center;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 400px;
+  margin: 40px auto;
+}
+button {
+  background: #1683dc;
+  color: white;
+  padding: 12px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#result { font-weight: bold; }
 </style>
 </head>
 <body>
-<main>
+
+<div class="card">
 <h1>English Learning App</h1>
 <h3>ஆங்கிலம் எளிதாகக் கற்போம்</h3>
-<h2>Daily English Words</h2>
-<p>Hello - வணக்கம்</p>
-<p>Thank You - நன்றி</p>
-<p>Water - தண்ணீர்</p>
-<p>Friend - நண்பர்</p>
-<h2>Practice</h2>
-<p>வணக்கம் என்பதன் ஆங்கிலம் என்ன?</p>
-<button onclick="alert('Correct! சரியான பதில்!')">Hello</button>
-<button onclick="alert('Try Again!')">Water</button>
-</main>
+
+<p id="number"></p>
+<h2 id="question"></h2>
+<div id="answers"></div>
+<p id="result"></p>
+<p id="score">Score: 0</p>
+<button id="next" onclick="nextQuestion()" hidden>
+Next Question
+</button>
+</div>
+
+<script>
+const quiz = [
+{q:"வணக்கம் என்பதன் ஆங்கிலம் என்ன?",
+a:["Hello","Water"],c:"Hello"},
+{q:"நன்றி என்பதன் ஆங்கிலம் என்ன?",
+a:["Friend","Thank You"],c:"Thank You"},
+{q:"தண்ணீர் என்பதன் ஆங்கிலம் என்ன?",
+a:["Water","Book"],c:"Water"},
+{q:"நண்பன் என்பதன் ஆங்கிலம் என்ன?",
+a:["School","Friend"],c:"Friend"},
+{q:"புத்தகம் என்பதன் ஆங்கிலம் என்ன?",
+a:["Book","Pen"],c:"Book"},
+{q:"பள்ளி என்பதன் ஆங்கிலம் என்ன?",
+a:["School","Home"],c:"School"},
+{q:"வீடு என்பதன் ஆங்கிலம் என்ன?",
+a:["Tree","Home"],c:"Home"},
+{q:"மரம் என்பதன் ஆங்கிலம் என்ன?",
+a:["Tree","Car"],c:"Tree"},
+{q:"கார் என்பதன் ஆங்கிலம் என்ன?",
+a:["Bus","Car"],c:"Car"},
+{q:"பேனா என்பதன் ஆங்கிலம் என்ன?",
+a:["Pen","Book"],c:"Pen"}
+];
+
+let index = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+ answered = false;
+ document.getElementById("number").innerText =
+ "Question " + (index+1) + " / 10";
+ document.getElementById("question").innerText =
+ quiz[index].q;
+ document.getElementById("result").innerText = "";
+ document.getElementById("next").hidden = true;
+
+ let area = document.getElementById("answers");
+ area.innerHTML = "";
+
+ quiz[index].a.forEach(answer => {
+   let btn = document.createElement("button");
+   btn.innerText = answer;
+   btn.onclick = () => checkAnswer(answer);
+   area.appendChild(btn);
+ });
+}
+
+function checkAnswer(answer) {
+ if(answered) return;
+ answered = true;
+
+ if(answer === quiz[index].c) {
+   score++;
+   document.getElementById("result").innerText =
+   "Correct! சரியான பதில்!";
+ } else {
+   document.getElementById("result").innerText =
+   "Wrong! சரியான பதில்: " + quiz[index].c;
+ }
+
+ document.getElementById("score").innerText =
+ "Score: " + score;
+
+ document.getElementById("next").hidden = false;
+}
+
+function nextQuestion() {
+ index++;
+ if(index < quiz.length) {
+   showQuestion();
+ } else {
+   document.querySelector(".card").innerHTML =
+   "<h1>Congratulations!</h1>" +
+   "<h2>Quiz Completed!</h2>" +
+   "<h2>Your Score: " + score + " / 10</h2>" +
+   '<button onclick="location.reload()">Play Again</button>';
+ }
+}
+
+showQuestion();
+</script>
 </body>
 </html>
